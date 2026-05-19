@@ -74,6 +74,38 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.todos-section__clear {
+  width: 100%;
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.todos-section__clear:hover:not(:disabled) {
+  color: var(--color-error);
+  border-color: var(--color-error);
+  background: rgba(214, 48, 49, 0.06);
+}
+
+.todos-section__clear:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.todos-section__clear:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
 .todo-list {
   display: flex;
   flex-direction: column;

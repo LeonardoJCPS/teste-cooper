@@ -136,6 +136,8 @@ export function TodoApp({ userName }: TodoAppProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [errorStack, setErrorStack] = useState<string | undefined>();
+  const [clearingActive, setClearingActive] = useState(false);
+  const [clearingCompleted, setClearingCompleted] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
@@ -246,6 +248,35 @@ export function TodoApp({ userName }: TodoAppProps) {
     }
   }
 
+  async function handleClearList(completed: boolean) {
+    const list = completed ? completedTodos : activeTodos;
+    const listName = completed ? "Done" : "To do";
+
+    if (list.length === 0) return;
+
+    const confirmed = window.confirm(
+      `Remover todas as ${list.length} tarefa(s) da lista ${listName}?`
+    );
+    if (!confirmed) return;
+
+    const setClearing = completed ? setClearingCompleted : setClearingActive;
+    setClearing(true);
+
+    try {
+      const res = await fetch("/api/todos/clear", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ completed }),
+      });
+
+      if (res.ok) {
+        setTodos((prev) => prev.filter((t) => t.completed !== completed));
+      }
+    } finally {
+      setClearing(false);
+    }
+  }
+
   async function handleUpdateTitle(id: string, title: string) {
     const res = await fetch(`/api/todos/${id}`, {
       method: "PATCH",
@@ -341,6 +372,9 @@ export function TodoApp({ userName }: TodoAppProps) {
                   onToggle={handleToggle}
                   onDelete={handleDelete}
                   onUpdateTitle={handleUpdateTitle}
+                  onClear={() => handleClearList(false)}
+                  clearLabel="Limpar lista To do"
+                  clearing={clearingActive}
                 />
                 <TodoListColumn
                   containerId={TODO_CONTAINER_COMPLETED}
@@ -351,6 +385,9 @@ export function TodoApp({ userName }: TodoAppProps) {
                   onToggle={handleToggle}
                   onDelete={handleDelete}
                   onUpdateTitle={handleUpdateTitle}
+                  onClear={() => handleClearList(true)}
+                  clearLabel="Limpar lista Done"
+                  clearing={clearingCompleted}
                 />
               </div>
             </DndContext>

@@ -46,3 +46,7 @@ export const reorderSchema = z.object({
   activeIds: z.array(z.string()),
   completedIds: z.array(z.string()),
 });
+
+export const clearTodosSchema = z.object({
+  completed: z.boolean(),
+});

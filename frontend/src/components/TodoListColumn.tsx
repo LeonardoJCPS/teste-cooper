@@ -16,6 +16,9 @@ type TodoListColumnProps = {
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
   onUpdateTitle: (id: string, title: string) => void;
+  onClear: () => void;
+  clearLabel: string;
+  clearing?: boolean;
 };
 
 export function TodoListColumn({
@@ -27,6 +30,9 @@ export function TodoListColumn({
   onToggle,
   onDelete,
   onUpdateTitle,
+  onClear,
+  clearLabel,
+  clearing = false,
 }: TodoListColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id: containerId });
 
@@ -60,6 +66,15 @@ export function TodoListColumn({
           )}
         </ul>
       </SortableContext>
+      <button
+        type="button"
+        className="todos-section__clear"
+        onClick={onClear}
+        disabled={todos.length === 0 || clearing}
+        aria-label={clearLabel}
+      >
+        {clearing ? "Limpando..." : clearLabel}
+      </button>
     </section>
   );
 }

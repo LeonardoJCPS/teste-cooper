@@ -2,7 +2,12 @@ import { Router } from "express";
 import { asyncHandler } from "../lib/api-error";
 import { getSession } from "../lib/auth";
 import { prisma } from "../lib/prisma";
-import { reorderSchema, todoSchema, todoUpdateSchema } from "../lib/validations";
+import {
+  clearTodosSchema,
+  reorderSchema,
+  todoSchema,
+  todoUpdateSchema,
+} from "../lib/validations";
 
 export const todosRouter = Router();
 
@@ -54,6 +59,30 @@ todosRouter.post(
 
     res.status(201).json({ todo });
   })
+);
+
+todosRouter.delete(
+  "/clear",
+  asyncHandler("DELETE /api/todos/clear", async (req, res) => {
+    const session = await getSession(req);
+    if (!session) {
+      res.status(401).json({ error: "Não autorizado" });
+      return;
+    }
+
+    const parsed = clearTodosSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.flatten().fieldErrors });
+      return;
+    }
+
+    const { completed } = parsed.data;
+    const result = await prisma.todo.deleteMany({
+      where: { userId: session.userId, completed },
+    });
+
+    res.json({ ok: true, deletedCount: result.count });
+  }, { message: "Erro ao limpar tarefas" })
 );
 
 todosRouter.put(
