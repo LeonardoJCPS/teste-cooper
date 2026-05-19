@@ -1,0 +1,22 @@
+{
+  "name": "teste-cooper",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w coopers-backend\" \"npm run dev -w coopers-frontend\"",
+    "dev:backend": "npm run dev -w coopers-backend",
+    "dev:frontend": "npm run dev -w coopers-frontend",
+    "build": "npm run build -w coopers-backend && npm run build -w coopers-frontend",
+    "start": "concurrently -n backend,frontend \"npm run start -w coopers-backend\" \"npm run start -w coopers-frontend\"",
+    "db:push": "npm run db:push -w coopers-backend",
+    "db:seed": "npm run db:seed -w coopers-backend",
+    "lint": "npm run lint -w coopers-frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

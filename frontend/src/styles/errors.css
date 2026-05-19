@@ -1,0 +1,42 @@
+.error-stack {
+  margin-top: var(--space-sm);
+  padding: var(--space-md);
+  background: #1e1e1e;
+  color: #f8f8f2;
+  border-radius: var(--radius-md);
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.error-stack__label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-error);
+  margin-bottom: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.error-boundary {
+  padding: var(--space-2xl) var(--container-padding);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.error-boundary__title {
+  font-size: var(--font-size-xl);
+  color: var(--color-error);
+  margin-bottom: var(--space-md);
+}
+
+.error-boundary__message {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-muted);
+}
