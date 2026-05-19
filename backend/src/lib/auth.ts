@@ -56,7 +56,12 @@ export async function getSession(req: Request): Promise<SessionPayload | null> {
 }
 
 export function destroySession(res: Response) {
-  res.clearCookie(COOKIE_NAME, { path: "/" });
+  const isProduction = process.env.NODE_ENV === "production";
+  res.clearCookie(COOKIE_NAME, {
+    path: "/",
+    secure: isProduction,
+    sameSite: "lax",
+  });
 }
 
 export async function requireSession(req: Request): Promise<SessionPayload> {

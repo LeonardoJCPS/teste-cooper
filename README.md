@@ -4,18 +4,6 @@ Aplicação full-stack com **frontend** (Next.js + React) e **backend** (Node.js
 
 ## Como o projeto roda
 
-| Antes (monólito) | Agora (separado) |
-|------------------|------------------|
-| Um único `npm run dev` subia o Next.js com páginas **e** API no mesmo processo | **Dois servidores** em portas diferentes |
-
-```
-┌─────────────────────┐         proxy /api          ┌─────────────────────┐
-│  FRONTEND           │  ───────────────────────►  │  BACKEND            │
-│  Next.js :3000      │      (rewrites Next)       │  Express :3001      │
-│  UI, páginas, CSS   │                            │  API, Prisma, JWT   │
-└─────────────────────┘                            └─────────────────────┘
-```
-
 - **Frontend** (`frontend/`): interface, rotas `/`, `/login`, `/todos`, etc.
 - **Backend** (`backend/`): rotas `/api/*`, banco SQLite, autenticação, e-mail.
 
@@ -90,7 +78,7 @@ Acesse [http://localhost:3000](http://localhost:3000).
 | `BREVO_SENDER_EMAIL` | E-mail remetente verificado na Brevo |
 | `BREVO_SENDER_NAME` | Nome exibido do remetente |
 | `CONTACT_TO` | Destinatário do formulário de contato |
-| `PORT`, `DATABASE_URL`, `JWT_SECRET`, `FRONTEND_URL` | Servidor e banco (`FRONTEND_URL` usado no link de redefinição de senha) |
+| `PORT`, `DATABASE_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NODE_ENV` | Servidor e PostgreSQL (`FRONTEND_URL` no link de redefinição de senha) |
 
 ### Recuperação de senha
 
@@ -103,12 +91,20 @@ Acesse [http://localhost:3000](http://localhost:3000).
 
 > O remetente (`BREVO_SENDER_EMAIL`) precisa estar autenticado/verificado no painel da Brevo.
 
+## Deploy (Vercel + Render)
+
+Guia passo a passo: **[DEPLOY.md](./DEPLOY.md)**
+
+- **Vercel** → pasta `frontend` (Next.js)
+- **Render** → pasta `backend` (Express + PostgreSQL)
+- O front faz proxy de `/api` para o backend via `BACKEND_URL`
+
 ## Stack
 
 | Camada | Tecnologia |
 |--------|------------|
 | Front-end | Next.js 15, React 19, CSS mobile first |
-| Back-end | Express, Prisma, SQLite |
+| Back-end | Express, Prisma, PostgreSQL |
 | Auth | JWT em cookie httpOnly |
 | E-mail | [Brevo](https://developers.brevo.com/reference/send-transac-email) (API transacional) |
 
