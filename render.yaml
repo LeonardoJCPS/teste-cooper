@@ -13,7 +13,7 @@ services:
     runtime: node
     plan: free
     rootDir: backend
-    buildCommand: npm install && npx prisma generate && npm run build && npx prisma db push
+    buildCommand: NPM_CONFIG_PRODUCTION=false npm install && npx prisma generate && npm run build && npx prisma db push
     startCommand: npm start
     healthCheckPath: /health
     envVars:

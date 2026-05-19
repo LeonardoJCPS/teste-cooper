@@ -57,7 +57,7 @@ npm run db:seed
 | Campo | Valor |
 |-------|--------|
 | Root Directory | `backend` |
-| Build Command | `npm install && npx prisma generate && npm run build && npx prisma db push` |
+| Build Command | `NPM_CONFIG_PRODUCTION=false npm install && npx prisma generate && npm run build && npx prisma db push` |
 | Start Command | `npm start` |
 | Health Check Path | `/health` |
 
