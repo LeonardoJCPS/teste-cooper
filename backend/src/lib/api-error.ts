@@ -19,7 +19,7 @@ export function sendApiError(
   res: Response,
   context: string,
   error: unknown,
-  options: ApiErrorOptions = {}
+  options: ApiErrorOptions = {},
 ) {
   const { message = "Erro interno do servidor", status = 500 } = options;
   logServerError(context, error);
@@ -35,7 +35,7 @@ export function sendApiError(
 export function asyncHandler(
   context: string,
   handler: (req: Request, res: Response, next: NextFunction) => Promise<void>,
-  options?: ApiErrorOptions
+  options?: ApiErrorOptions,
 ) {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {

@@ -45,7 +45,7 @@ function getApiKey(): string {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
     throw new Error(
-      "BREVO_API_KEY não configurada. Defina a chave em backend/.env"
+      "BREVO_API_KEY não configurada. Defina a chave em backend/.env",
     );
   }
   return apiKey;
@@ -56,7 +56,7 @@ function getApiKey(): string {
  * @see https://developers.brevo.com/reference/send-transac-email
  */
 export async function sendTransactionalEmail(
-  input: SendTransactionalEmailInput
+  input: SendTransactionalEmailInput,
 ): Promise<SendTransactionalEmailResult> {
   const apiKey = getApiKey();
 
@@ -87,16 +87,13 @@ export async function sendTransactionalEmail(
     throw new BrevoApiError(
       response.status,
       err.message ?? `Erro Brevo (${response.status})`,
-      err.code
+      err.code,
     );
   }
 
   const result = body as SendTransactionalEmailResult;
   if (!result.messageId) {
-    throw new BrevoApiError(
-      response.status,
-      "Resposta da Brevo sem messageId"
-    );
+    throw new BrevoApiError(response.status, "Resposta da Brevo sem messageId");
   }
 
   return result;
